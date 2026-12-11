@@ -1,0 +1,27 @@
+# Data: downloaded with scripts/download_data.py, never committed
+data/*
+!data/.gitkeep
+
+# Saved models
+*.joblib
+*.pkl
+*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Tests / tools
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

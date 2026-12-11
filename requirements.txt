@@ -1,0 +1,13 @@
+ucimlrepo
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+jupyter
+pytest
+joblib
+# Week 5 (neural network): uncomment when you get there
+# torch
+# Later (interpretability)
+# shap
