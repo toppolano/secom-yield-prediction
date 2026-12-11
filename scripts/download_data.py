@@ -1,12 +1,14 @@
-"""Download the UCI SECOM dataset (id 179) and save it as CSV files in data/.
+"""Download the UCI SECOM dataset (id 179) and save it as a CSV file in data/.
 
 Usage (from the repository root):
     python scripts/download_data.py
 
 Output:
-    data/secom_features.csv   591 process signals per sample
-    data/secom_targets.csv    label per sample (-1 = pass, 1 = fail)
-    data/secom_variables.csv  variable descriptions from UCI
+    data/secom.csv   1,567 rows: class (-1 = pass, 1 = fail), timestamp,
+                     Attribute 1 ... Attribute 590 (sensor/process signals)
+
+Note: UCI does not mark a target column for SECOM, so ucimlrepo returns
+no separate targets table. The label is the `class` column of the full table.
 """
 
 from pathlib import Path
@@ -22,18 +24,12 @@ def main() -> None:
 
     print(f"Downloading UCI dataset id={SECOM_ID} (SECOM)...")
     secom = fetch_ucirepo(id=SECOM_ID)
+    table = secom.data.original
 
-    files = {
-        "secom_features.csv": secom.data.features,
-        "secom_targets.csv": secom.data.targets,
-        "secom_variables.csv": secom.variables,
-    }
-    for name, frame in files.items():
-        path = DATA_DIR / name
-        frame.to_csv(path, index=False)
-        print(f"Saved {path.relative_to(DATA_DIR.parent)}  shape={frame.shape}")
-
-    print("Done. License: CC BY 4.0 – https://archive.ics.uci.edu/dataset/179/secom")
+    path = DATA_DIR / "secom.csv"
+    table.to_csv(path, index=False)
+    print(f"Saved {path.relative_to(DATA_DIR.parent)}  shape={table.shape}")
+    print("Data: McCann & Johnston (2008), UCI ML Repository, DOI 10.24432/C54305, CC BY 4.0")
 
 
 if __name__ == "__main__":

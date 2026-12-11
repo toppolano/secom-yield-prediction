@@ -11,10 +11,14 @@ In semiconductor manufacturing, hundreds of sensor and measurement signals are r
 
 ## 2. Data and license
 - **Dataset:** SECOM, UCI Machine Learning Repository, id 179: <https://archive.ics.uci.edu/dataset/179/secom>
-- **Size:** 1,567 samples × 591 numeric features (sensor and measurement signals), with many missing values.
-- **Target:** −1 = pass, 1 = fail. 104 fails (about 6.6%): **strongly imbalanced**.
-- **License:** CC BY 4.0, donated in 2008.
+- **Authors:** Michael McCann, Adrian Johnston (2008). DOI: [10.24432/C54305](https://doi.org/10.24432/C54305)
+- **Size:** 1,567 samples. The file has 590 numeric sensor/process signals (`Attribute 1`–`Attribute 590`), plus a `timestamp` and the `class` label. The UCI page describes the data as "1567 x 591". Production dates run from 19/07/2008 to 17/10/2008.
+- **Missing values:** 41,951 empty cells. UCI metadata says "no missing values", but the file does contain them.
+- **Target (`class`):** −1 = pass, 1 = fail. 1,463 pass and 104 fail (6.64%): **strongly imbalanced**.
+- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 - The data is **not stored in this repository**. Download it with `scripts/download_data.py`, see "How to run".
+
+*Figures checked on 11-12-2026 against the UCI API metadata and the file `data.csv` downloaded from UCI.*
 
 ## 3. Method
 Planned steps, updated as they are completed:
@@ -44,7 +48,7 @@ cd secom-yield-prediction
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python scripts/download_data.py    # saves the CSV files in data/
+python scripts/download_data.py    # saves data/secom.csv
 ```
 Then open the notebooks in `notebooks/` in order: [ list the notebooks ]
 
